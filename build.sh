@@ -1,4 +1,5 @@
 dependencies+=('imagemagick')
+dependencies+=('librsvg')
 dependencies+=('coreutils')
 dependencies+=('make')
 dependencies+=('python3')
