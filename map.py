@@ -280,6 +280,8 @@ def render(
     elif mode == "webp":
         wshift = 0.5755
         hshift = 1.15
+        # DejaVu Sans Mono's ascender is 1901 units per 2048-unit em.
+        baseline = math.ceil(scale * 1901 / 2048)
 
         picheight = round((height*scale*hshift) - 1)
         picwidth = round((width*scale*wshift) + 1)
@@ -291,7 +293,7 @@ def render(
                 "xc:none",
                 "-font DejaVu-Sans-mono",
                 "-pointsize {}".format(scale),
-                "-gravity NorthWest",
+                "-gravity Forget",
             ]
         )
     output["width"] = wholewidth
@@ -532,7 +534,7 @@ def render(
                     coutbg += svglineend
             elif mode == "webp":
                 posx = (j-startx) * scale * wshift
-                posy = (i-starty) * scale * hshift
+                posy = (i-starty) * scale * hshift + baseline
                 pos = "{},{}".format(posx, posy)
                 cout += "\n-fill '{}'".format(colors["hex"][backgroundcolor])
                 if character == "'":
