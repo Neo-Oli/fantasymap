@@ -280,7 +280,6 @@ def render(
     elif mode == "webp":
         wshift = 0.5755
         hshift = 1.15
-
         picheight = round((height*scale*hshift) - 1)
         picwidth = round((width*scale*wshift) + 1)
         output["prefix"] = "\n".join(
@@ -291,7 +290,7 @@ def render(
                 "xc:none",
                 "-font DejaVu-Sans-mono",
                 "-pointsize {}".format(scale),
-                "-gravity NorthWest",
+                "-gravity West",
             ]
         )
     output["width"] = wholewidth
@@ -532,7 +531,8 @@ def render(
                     coutbg += svglineend
             elif mode == "webp":
                 posx = (j-startx) * scale * wshift
-                posy = (i-starty) * scale * hshift
+                # West gravity centers the font's line box, not each glyph.
+                posy = (i-starty+0.5) * scale * hshift - picheight / 2
                 pos = "{},{}".format(posx, posy)
                 cout += "\n-fill '{}'".format(colors["hex"][backgroundcolor])
                 if character == "'":
